@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = toW3CDate(new Date());
 
   const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/pillow`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1.0 },
     { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${baseUrl}/medicine`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
