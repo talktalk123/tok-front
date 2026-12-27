@@ -1,3 +1,5 @@
+import ClinicLocation from '@/components/ClinicLocation';
+import ClinicPhoto from '@/components/ClinicPhoto';
 import { Opening, Choices, Desk } from '@/components/motion/MediaSections';
 import { clinicBlock, PILLOW_BLOG } from '@/lib/clinicChannels';
 import MotionLayer from '@/components/motion/MotionLayer';
@@ -121,7 +123,7 @@ export default function ClinicFront({ page }: { page: CmsPage }) {
           const card=treatments.cards[i];
           return <Link key={m.href} className="tb-pair" href={m.href==='/pillow'?PILLOW_BLOG:m.href} {...(m.href==='/pillow'?{'data-pillow':'blog',target:'_blank',rel:'noopener noreferrer'}:{})}>
             <span className="tb-carecopy"><strong>{card.title}</strong><span>{m.href==='/car-accident'&&card.desc==='교통사고 후 불편한 부위와 몸 상태를 살피고 자동차보험 진료를 안내합니다.'?'오실 때마다 통증이 어떻게 달라졌는지 확인하고 치료할 부위와 방법을 조정합니다.':card.desc}</span><span>{m.href==='/pillow'?'본점 블로그에서 보기':'자세히 보기'}</span></span>
-            <span className="tb-careimg"><img width="740" height="560" src={m.href==='/pillow' ? '/clinic-film/hero_cervica.webp' : '/clinic-film/'+m.file.split('?')[0]} alt="" loading="lazy" /><small>{m.caption}</small></span>
+            <span className="tb-careimg">{m.href==='/beauty' ? <ClinicPhoto file="home-clinic-skin-hd"><img width="1600" height="1200" alt="" src="/clinic-film/home-clinic-skin-hd.webp" loading="lazy" /></ClinicPhoto> : <img width="740" height="560" src={m.href==='/pillow' ? '/clinic-film/hero_cervica.webp' : '/clinic-film/'+m.file.split('?')[0]} alt="" loading="lazy" />}<small>{m.caption}</small></span>
           </Link>;
         })}</div>
       </div></section>
@@ -141,7 +143,7 @@ export default function ClinicFront({ page }: { page: CmsPage }) {
       </details>
       </div>
       <div className="tb-qa"><RenderBlock block={b[10]} /></div>
-      <div className="tb-location"><RenderBlock block={clinicBlock(b[11])} /></div>
+      <div className="tb-location"><ClinicLocation block={clinicBlock(b[11])} /></div>
       <nav className="tb-contact" aria-label="예약과 문의"><div className="tb-width">{tools.map(t=><a key={t.href} href={t.href} {...(t.href.startsWith('https://')?{target:'_blank',rel:'noopener noreferrer'}:{})}>{t.label}</a>)}</div></nav>
     </div>
     <SiteFooter />
