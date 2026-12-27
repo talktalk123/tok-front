@@ -1,3 +1,4 @@
+import ClinicPhoto from '@/components/ClinicPhoto';
 // Reviewed editorial sections only. Site data, metadata, navigation and remaining blocks are rendered by the application.
 
 export function Opening() {
@@ -13,14 +14,14 @@ export function Opening() {
     <a className={"id28-park"} href={"/how-to-come#visit-section-2"}>위치·주차</a></div></div></div>
     <div className={"id28-pictures"}>
     <section className={"id28-directors"} aria-label={"두 원장과 본점 진료 영상"}>
-    <button type={"button"} className={"id28-play"} aria-controls={"id28-film"} aria-label={"본점 소개 영상 재생"} aria-describedby={"id28-description"}><span className={"id28-stage"}><img className={"id28-still"} src={"/clinic-film/identity28.webp"} width={"1280"} height={"800"} alt={"이기홍 원장과 정규진 원장 사진"} fetchPriority={"high"} />
-    <video id={"id28-film"} muted playsInline preload={"none"} width={"1280"} height={"800"} data-film-poster={"/clinic-film/identity28.webp"} aria-hidden={"true"} tabIndex={-1}></video><span className={"id28-progress"} aria-hidden={"true"}></span></span><span className={"id28-playlabel"}><i aria-hidden={"true"}></i><span>본점 영상</span></span></button>
+    <button type={"button"} className={"id28-play"} aria-controls={"id28-film"} aria-label={"본점 소개 영상 재생"} aria-describedby={"id28-description"}><span className={"id28-stage"}><ClinicPhoto file="identity28"><img className={"id28-still"} src={"/clinic-film/identity28.webp"} width={"1280"} height={"800"} alt={"이기홍 원장과 정규진 원장 사진"} fetchPriority={"high"} /></ClinicPhoto>
+    <video id={"id28-film"} muted playsInline preload={"none"} width={"1280"} height={"800"} aria-hidden={"true"} tabIndex={-1}></video><span className={"id28-progress"} aria-hidden={"true"}></span></span><span className={"id28-playlabel"}><i aria-hidden={"true"}></i><span>본점 영상</span></span></button>
     <div className={"id28-byline"}><span className={"id28-who"}>
     <a href={"/about#visit-section-1"} aria-label={"이기홍 원장 소개"}>이기홍<span className={"id28-honor"}> 원장</span></a><span aria-hidden={"true"}>·</span>
     <a href={"/about#visit-section-3"} aria-label={"정규진 원장 소개"}>정규진<span className={"id28-honor"}> 원장</span></a></span><span className={"id28-track"} hidden></span></div>
     <p className={"id28-hidden"} id={"id28-description"}>15.5초 동안 본점 사진을 이어 보여주는 무음 영상입니다. 두 원장, 진료실 복도, 본점 진료실, 가까이서 본 피부 장비, 통증 치료실, 한약 상자와 파우치, 두 원장 순서로 한 번 재생됩니다.</p><span className={"id28-hidden id28-feedback"} role={"status"}></span></section>
-    <a className={"id28-feature id28-devices"} href={"/beauty#visit-section-4"} aria-label={"레이저·피부 장비 사진과 진료 안내"}><span className={"id28-view"}><img src={"/clinic-film/home-clinic-skin-hd.webp"} width={"1600"} height={"1200"} alt={"여러 대의 장비가 함께 놓인 본점 피부미용 진료실"} fetchPriority={"high"} /></span><span className={"id28-legend"}><strong>레이저·피부 장비</strong><i aria-hidden={"true"}>→</i></span></a>
-    <a className={"id28-feature id28-hammer"} href={"/chuna#hammer"} aria-label={"추나로 다루는 통증과 비용, 본점 교정 도구 보기"}><span className={"id28-view"}><img src={"/clinic-film/hammer.webp"} width={"1350"} height={"1013"} alt={"본점 추나대 앞에 놓인 파란 망치와 교정 도구"} fetchPriority={"high"} /></span><span className={"id28-legend"}><strong>추나실의 파란 망치</strong><i aria-hidden={"true"}>→</i></span></a></div></header>);
+    <a className={"id28-feature id28-devices"} href={"/beauty#visit-section-4"} aria-label={"레이저·피부 장비 사진과 진료 안내"}><span className={"id28-view"}><ClinicPhoto file="home-clinic-skin-hd"><img src={"/clinic-film/home-clinic-skin-hd.webp"} width={"1600"} height={"1200"} alt={"여러 대의 장비가 함께 놓인 본점 피부미용 진료실"} fetchPriority={"high"} /></ClinicPhoto></span><span className={"id28-legend"}><strong>레이저·피부 장비</strong><i aria-hidden={"true"}>→</i></span></a>
+    <a className={"id28-feature id28-hammer"} href={"/chuna#hammer"} aria-label={"추나로 다루는 통증과 비용, 본점 교정 도구 보기"}><span className={"id28-view"}><ClinicPhoto file="hammer"><img src={"/clinic-film/hammer.webp"} width={"1350"} height={"1013"} alt={"본점 추나대 앞에 놓인 파란 망치와 교정 도구"} fetchPriority={"high"} /></ClinicPhoto></span><span className={"id28-legend"}><strong>추나실의 파란 망치</strong><i aria-hidden={"true"}>→</i></span></a></div></header>);
 }
 
 export function Choices() {
@@ -29,11 +30,12 @@ export function Choices() {
     <div className={"id28-paths"}>
     <h2 id={"id28-question"}>어떤 고민으로 <br />오셨나요?</h2>
     <div className={"id28-options"}>
-    <a href={"/beauty"}><b>피부 고민</b><span>잡티·홍조·피부결</span></a>
-    <a href={"/chuna"}><b>추나·통증</b><span>목·어깨·허리·골반</span></a>
     <a href={"/medicine"}><b>한약·보약</b><span>피로·수면·소화</span></a>
+    <a href={"/chuna"}><b>추나·통증</b><span>목·어깨·허리·골반</span></a>
     <a href={"/car-accident"}><b>교통사고 후</b><span>통증·저림·불편감</span></a>
-    <a className={"id28-pp"} href={"https://blog.naver.com/talktalkhani/224525713114"} rel={"noopener noreferrer"} target={"_blank"}><b>맞춤 베개</b><span>써비카3D · 본점 블로그</span><i aria-hidden={"true"}>↗</i></a></div></div></section>);
+    <a href={"/beauty"}><b>피부 고민</b><span>잡티·홍조·피부결</span></a>
+    <a className={"id28-pp"} href={"https://blog.naver.com/talktalkhani/224525713114"} rel={"noopener noreferrer"} target={"_blank"}><b>맞춤 베개</b><span>써비카3D · 본점 블로그</span><i aria-hidden={"true"}>↗</i></a>
+   </div></div></section>);
 }
 
 export function Desk() {

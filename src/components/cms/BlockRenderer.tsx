@@ -861,7 +861,7 @@ function InfoPanelView({ p, sectionNeutral }: { p: InfoPanel; sectionNeutral: bo
   );
 }
 
-function InfoColumnsBlock({ d }: { d: InfoColumnsData }) {
+export function InfoColumnsBlock({ d, rightPanel }: { d: InfoColumnsData; rightPanel?: React.ReactNode }) {
   const sectionNeutral = d.bg === "neutral";
   return (
     <section className={`py-24 ${sectionNeutral ? "bg-neutral-50" : "bg-white"}`}>
@@ -876,7 +876,7 @@ function InfoColumnsBlock({ d }: { d: InfoColumnsData }) {
         )}
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <InfoPanelView p={d.left} sectionNeutral={sectionNeutral} />
-          <InfoPanelView p={d.right} sectionNeutral={sectionNeutral} />
+          {rightPanel ?? <InfoPanelView p={d.right} sectionNeutral={sectionNeutral} />}
         </div>
       </div>
     </section>

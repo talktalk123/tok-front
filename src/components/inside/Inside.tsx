@@ -1,3 +1,4 @@
+import ClinicLocation from '@/components/ClinicLocation';
 import { belowFold } from './defer';
 import extra from '@/components/motion/extra.json';
 import { withQuestions } from '@/components/motion/questions';
@@ -141,7 +142,7 @@ export default function Inside({page}:{page:CmsPage & {slug:Route}}) {
           {page.slug==='about' && i===5 && <figure className="tm-space" aria-hidden="true">
             <img alt="" src="/clinic-film/arrival.webp" width={1536} height={640} loading="lazy" />
           </figure>}
-          {b.type==='table'? <Comparison data={b.data as TableData}/> : <RenderBlock block={withQuestions(belowFold(clinicBlock(b)),page.slug)}/>}
+          {b.type==='table'? <Comparison data={b.data as TableData}/> : b.type==='info-columns' && page.slug==='how-to-come' ? <ClinicLocation block={clinicBlock(b)}/> : <RenderBlock block={withQuestions(belowFold(clinicBlock(b)),page.slug)}/>}
           {page.slug==='medicine' && i===4 && <><Packs/><Pharmacy/></>}
           {page.slug==='how-to-come' && i===2 && <FocusStory page={page.slug}/>}
           {page.slug==='about' && i===5 && <FieldNote page={page.slug}/>}

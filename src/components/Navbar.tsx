@@ -6,10 +6,11 @@ const all=[['/','메인'],['/about','톡바른 소개'],...care,['/how-to-come',
 interface NavbarProps{activePage?:string;variant?:'fixed'|'sticky'}
 export default function Navbar({activePage,variant='sticky'}:NavbarProps){
  const current=(to:string)=>activePage===to?'page' as const:undefined;
+ const tab=([to,title]:readonly [string,string])=><Link prefetch={false} href={to} key={to} aria-current={current(to)}>{to==='/pillow'?'써비카3D 베개':title}</Link>;
  return <nav className={'tbr-shared-nav tx-mast '+(variant==='fixed'?'tx-fixed':'')} aria-label="본점 메뉴">
    <div className="tx-head">
     <Link prefetch={false} href="/" className="tx-home" aria-label="톡바른경희한의원 메인"><strong><span>톡바른</span>경희한의원</strong><small>Talk Bareun Kyunghee</small></Link>
-    <div className="tx-full">{all.map(([to,title])=><Link prefetch={false} href={to} key={to} aria-current={current(to)}>{to==='/pillow'?'써비카3D 베개':title}</Link>)}</div>
+    <div className="tx-full">{all.slice(0,2).map(tab)}<div className="tx-treatments" role="group" aria-label="진료 바로가기">{care.map(tab)}</div>{all.slice(2+care.length).map(tab)}</div>
     <div className="tx-side">
       <Link prefetch={false} href="/about" aria-current={current('/about')}>의료진</Link>
       <Link prefetch={false} href="/how-to-come" aria-current={current('/how-to-come')}>진료안내</Link>
