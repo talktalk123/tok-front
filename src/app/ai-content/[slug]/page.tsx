@@ -1,3 +1,7 @@
+import { articleChannels } from '@/lib/clinicChannels';
+import MotionLayer from '@/components/motion/MotionLayer';
+import '@/components/inside/inside.css';
+import Navbar from '@/components/Navbar';
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -78,7 +82,11 @@ export default async function AiPostPage({ params }: PageProps) {
   };
 
   return (
-    <main className="bg-white text-neutral-900 min-h-screen">
+    <>
+      <a className="in-skip" href="#reading">본문으로 바로가기</a>
+      <Navbar activePage="/ai-content" />
+      <div id="reading" className="in-site in-article">
+      <MotionLayer />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
@@ -121,7 +129,7 @@ export default async function AiPostPage({ params }: PageProps) {
 
           <div
             className="prose prose-neutral max-w-none [&>h2]:text-xl [&>h2]:font-bold [&>h2]:mt-8 [&>h2]:mb-3 [&>p]:leading-relaxed [&>p]:mb-4 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-4 [&>ul>li]:mb-1 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-4 [&>ol>li]:mb-1 [&_a]:text-primary [&_a]:underline"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: articleChannels(post.slug,post.content) }}
           />
         </article>
 
@@ -132,6 +140,7 @@ export default async function AiPostPage({ params }: PageProps) {
           </p>
         </footer>
       </div>
-    </main>
+      </div>
+    </>
   );
 }

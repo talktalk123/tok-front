@@ -174,20 +174,20 @@ function HowToComeFallback() {
                 <p className="text-sm text-neutral-500 mb-6">광주시보건소 앞 · 탄벌동</p>
                 <div className="flex flex-wrap gap-2 justify-center">
                   <a
-                    href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%ED%8C%8C%EB%B0%9C%EB%A1%9C%20187"
+                    href="https://m.place.naver.com/hospital/329636626/home"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-white border border-primary/30 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all"
                   >
-                    네이버 지도에서 보기
+                    본점 네이버 플레이스
                   </a>
                   <a
-                    href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%ED%8C%8C%EB%B0%9C%EB%A1%9C%20187"
+                    href="https://blog.naver.com/talktalkhani/224325474702"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-white border border-primary/30 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all"
                   >
-                    카카오맵에서 보기
+                    본점 블로그에서 공간 보기
                   </a>
                 </div>
               </div>

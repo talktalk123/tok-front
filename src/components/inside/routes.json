@@ -1,0 +1,164 @@
+{
+  "about": {
+    "layout": "hero two-column card-list two-column card-list text-panel faq cta raw-html",
+    "image": "",
+    "caption": "",
+    "jumps": [
+      {
+        "at": 1,
+        "label": "이기홍 원장",
+        "check": "이기홍 원장"
+      },
+      {
+        "at": 3,
+        "label": "정규진 원장",
+        "check": "정규진 원장"
+      },
+      {
+        "at": 5,
+        "label": "진료 철학",
+        "check": "진료 철학"
+      },
+      {
+        "at": 6,
+        "label": "자주 묻는 질문",
+        "check": "톡바른 소개 FAQ"
+      }
+    ]
+  },
+  "beauty": {
+    "layout": "hero raw-html card-list text-panel two-column table table card-grid text-panel card-grid faq cta",
+    "image": "/images/beauty-hero-hd.webp?v=2",
+    "caption": "피부 고민을 설명하기 위한 연출 이미지",
+    "jumps": [
+      {
+        "at": 5,
+        "label": "고민별 선택",
+        "check": "내 피부에는 어떤 시술이 맞을까요?"
+      },
+      {
+        "at": 6,
+        "label": "장비와 시술",
+        "check": "피부미용 장비와 시술 선택지"
+      },
+      {
+        "at": 1,
+        "label": "의료진",
+        "check": "피부 진료를 함께하는 두 원장"
+      },
+      {
+        "at": 10,
+        "label": "자주 묻는 질문",
+        "check": "피부미용 진료 FAQ"
+      }
+    ]
+  },
+  "chuna": {
+    "layout": "hero card-grid text-panel table two-column two-column text-panel faq cta raw-html",
+    "image": "/images/chuna-hero-hd.webp?v=2",
+    "caption": "목과 어깨의 불편함을 표현한 연출 이미지",
+    "jumps": [
+      {
+        "at": 1,
+        "label": "아픈 부위별 안내",
+        "check": "부위별로 다르게 확인합니다"
+      },
+      {
+        "at": 3,
+        "label": "치료별 차이",
+        "check": "치료 도구별 역할"
+      },
+      {
+        "at": 5,
+        "label": "추나·교정실",
+        "check": "본원 추나·교정 진료 공간"
+      },
+      {
+        "at": 7,
+        "label": "자주 묻는 질문",
+        "check": "추나·통증 진료 FAQ"
+      }
+    ]
+  },
+  "medicine": {
+    "layout": "hero card-grid text-panel card-list raw-html callout table faq cta raw-html",
+    "image": "/images/medicine-hero-hd.webp?v=2",
+    "caption": "한약재를 보여주는 연출 이미지",
+    "jumps": [
+      {
+        "at": 1,
+        "label": "주요 진료",
+        "check": "한약 진료 주요 영역"
+      },
+      {
+        "at": 4,
+        "label": "조제와 설명서",
+        "check": "한약 조제와 설명서를 살펴보세요"
+      },
+      {
+        "at": 6,
+        "label": "몸 상태별 안내",
+        "check": "한약 진료에서 자주 나누어 보는 몸 상태"
+      },
+      {
+        "at": 7,
+        "label": "자주 묻는 질문",
+        "check": "한약 진료 FAQ"
+      }
+    ]
+  },
+  "car-accident": {
+    "layout": "hero text-panel card-grid table text-panel card-grid faq cta raw-html",
+    "image": "/images/accident-hero-hd.webp?v=2",
+    "caption": "교통사고 상황을 설명하기 위한 연출 이미지",
+    "jumps": [
+      {
+        "at": 2,
+        "label": "사고 접수 방법",
+        "check": "사고접수번호만 준비해오시면 접수 절차를 안내드립니다"
+      },
+      {
+        "at": 1,
+        "label": "살펴볼 증상",
+        "check": "처음에는 괜찮아도,<br />며칠 뒤 불편감이 올라올 수 있습니다"
+      },
+      {
+        "at": 3,
+        "label": "치료 방법",
+        "check": "사고 후 몸 상태에 맞춰 치료를 조합합니다"
+      },
+      {
+        "at": 6,
+        "label": "자주 묻는 질문",
+        "check": "교통사고 진료 FAQ"
+      }
+    ]
+  },
+  "how-to-come": {
+    "layout": "hero info-columns info-columns card-grid callout faq raw-html",
+    "image": "",
+    "caption": "",
+    "jumps": [
+      {
+        "at": 1,
+        "label": "진료시간·전화",
+        "check": "진료시간"
+      },
+      {
+        "at": 2,
+        "label": "지도·주차",
+        "check": "오시는 길·주차"
+      },
+      {
+        "at": 4,
+        "label": "비급여 안내",
+        "check": "비급여 안내"
+      },
+      {
+        "at": 5,
+        "label": "자주 묻는 질문",
+        "check": "진료 안내 FAQ"
+      }
+    ]
+  }
+}

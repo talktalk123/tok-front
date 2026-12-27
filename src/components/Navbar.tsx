@@ -1,57 +1,27 @@
-"use client";
-
-import Link from "next/link";
-
-const navItems = [
-  { label: "메인", href: "/" },
-  { label: "톡바른 소개", href: "/about" },
-  { label: "한약·보약", href: "/medicine" },
-  { label: "추나·통증", href: "/chuna" },
-  { label: "교통사고", href: "/car-accident" },
-  { label: "피부미용", href: "/beauty" },
-  { label: "써비카3D 베개", href: "/pillow" },
-  { label: "진료 안내", href: "/how-to-come" },
-  { label: "FAQ", href: "/faq" },
-];
-
-interface NavbarProps { activePage?: string; variant?: "fixed" | "sticky"; }
-
-export default function Navbar({ activePage, variant = "sticky" }: NavbarProps) {
-  const positionClass = variant === "fixed" ? "fixed top-0 w-full" : "sticky top-0";
-  return (
-    <nav className={positionClass + " tbr-shared-nav z-50 glass-effect border-b border-stone-100"}>
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-2">
-        <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="톡바른경희한의원 메인">
-          <div className="hidden" aria-hidden="true"><span className="material-icons">medical_services</span></div>
-          <div className="flex flex-col">
-            <span className="text-2xl font-black tracking-tight text-stone-900 leading-none whitespace-nowrap"><span className="text-primary">톡바른</span>경희한의원</span>
-            <span className="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Talk Bareun Kyunghee</span>
-          </div>
-        </Link>
-        <div className="hidden xl:flex items-center gap-4">
-          {navItems.map((item) => (
-            <Link key={item.href} href={item.href} className={activePage === item.href ? "text-base font-bold text-primary whitespace-nowrap" : "text-base font-bold hover:text-primary transition-colors whitespace-nowrap"}>
-              {item.label}
-            </Link>
-          ))}
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <a href="https://booking.naver.com/booking/13/bizes/1171309" target="_blank" rel="noopener noreferrer" className="tbr-booking bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full font-bold transition-all flex items-center gap-2 text-sm shadow-md whitespace-nowrap">
-            <span className="material-icons text-sm">calendar_today</span>빠른 예약하기
-          </a>
-          <details className="xl:hidden">
-            <summary aria-label="전체 메뉴 열기" className="tbr-shared-menu-button flex items-center justify-center w-10 h-10 border border-stone-200 rounded-lg bg-white text-stone-700 cursor-pointer list-none">☰</summary>
-            <div className="fixed top-20 left-0 right-0 grid grid-cols-2 gap-x-3 gap-y-1 bg-white border-t border-stone-100 shadow-lg px-5 py-4">
-              {navItems.map((item) => (
-                <Link key={item.href} href={item.href} onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")} className="py-3 px-2 text-base font-bold text-stone-700 hover:text-primary">
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-          </details>
-        </div>
-      </div>
-      <style>{"body .tbr-mobile{display:none!important}body>main>nav.tbr-shared-nav>div>div.hidden>a{font-size:16px!important}.tbr-shared-menu-button::-webkit-details-marker{display:none}@media(max-width:1023px){body>main>nav.tbr-shared-nav>div:first-child{padding-right:12px!important;padding-left:14px!important}}@media(max-width:420px){.tbr-shared-nav .text-2xl{font-size:1.08rem!important}.tbr-shared-nav .tbr-booking{font-size:11px;padding:9px 10px}}@media(max-width:360px){.tbr-shared-nav .text-2xl{font-size:15px!important}.tbr-shared-nav .tbr-booking{padding:8px 7px}.tbr-shared-nav .tbr-shared-menu-button{width:36px;height:36px}}"}</style>
-    </nav>
-  );
+'use client';
+import Link from 'next/link';
+import './visits.css';
+const care=[['/medicine','한약·보약'],['/chuna','추나·통증'],['/car-accident','교통사고'],['/beauty','피부미용'],['/pillow','맞춤 베개']] as const;
+const all=[['/','메인'],['/about','톡바른 소개'],...care,['/how-to-come','진료 안내'],['/faq','FAQ'],['/ai-content','자료실']] as const;
+interface NavbarProps{activePage?:string;variant?:'fixed'|'sticky'}
+export default function Navbar({activePage,variant='sticky'}:NavbarProps){
+ const current=(to:string)=>activePage===to?'page' as const:undefined;
+ return <nav className={'tbr-shared-nav tx-mast '+(variant==='fixed'?'tx-fixed':'')} aria-label="본점 메뉴">
+   <div className="tx-head">
+    <Link prefetch={false} href="/" className="tx-home" aria-label="톡바른경희한의원 메인"><strong><span>톡바른</span>경희한의원</strong><small>Talk Bareun Kyunghee</small></Link>
+    <div className="tx-full">{all.map(([to,title])=><Link prefetch={false} href={to} key={to} aria-current={current(to)}>{to==='/pillow'?'써비카3D 베개':title}</Link>)}</div>
+    <div className="tx-side">
+      <Link prefetch={false} href="/about" aria-current={current('/about')}>의료진</Link>
+      <Link prefetch={false} href="/how-to-come" aria-current={current('/how-to-come')}>진료안내</Link>
+      <Link prefetch={false} className="tx-extra" href="/faq" aria-current={current('/faq')}>FAQ</Link>
+      <Link prefetch={false} className="tx-extra" href="/ai-content" aria-current={current('/ai-content')}>자료실</Link>
+    </div>
+    <a className="tx-book tbr-booking" href="https://booking.naver.com/booking/13/bizes/1171309" target="_blank" rel="noopener noreferrer" aria-label="네이버 빠른 예약하기"><span>네이버 </span>예약</a>
+    <details className="tx-more" onKeyDown={e=>{if(e.key==='Escape'){e.currentTarget.open=false;e.currentTarget.querySelector('summary')?.focus()}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
+     <summary aria-label="전체 메뉴" title="전체 메뉴"><span aria-hidden="true"/></summary>
+     <div>{all.map(([to,title])=><Link prefetch={false} href={to} key={to} aria-current={current(to)} onClick={e=>e.currentTarget.closest('details')?.removeAttribute('open')}>{title}</Link>)}</div>
+    </details>
+   </div>
+   <div className="tx-rail" role="group" aria-label="진료 바로가기">{care.map(([to,name])=><Link prefetch={false} href={to} key={to} aria-current={current(to)}>{name}</Link>)}</div>
+ </nav>;
 }

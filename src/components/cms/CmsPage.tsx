@@ -5,6 +5,7 @@
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import BlockRenderer from "@/components/cms/BlockRenderer";
+import Inside, { supportsPage } from '@/components/inside/Inside';
 import type { CmsPage } from "@/lib/cms/blocks";
 
 export default function CmsPageShell({
@@ -14,6 +15,7 @@ export default function CmsPageShell({
   page: CmsPage;
   activePage: string;
 }) {
+  if (supportsPage(page, activePage)) return <Inside page={page} />;
   return (
     <>
       <Navbar activePage={activePage} />
