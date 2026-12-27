@@ -56,8 +56,9 @@ body .tbr-mobile{display:none!important}
 .tx-mast .tx-rail a[aria-current]:after,.tx-mast :is(.tx-treatments,.tx-rail) a[aria-current]:before,.tx-mast :is(.tx-treatments,.tx-rail) a[aria-current]+a:before{display:none}
 #main-content .tx-mast :is(.tx-treatments,.tx-rail) a[aria-current=page]:focus-visible{outline-color:white;outline-offset:-4px}
 #main-content .tx-mast>.tx-head .tx-book.tbr-booking,#main-content .tb-front .id28-cta a.id28-reserve,
-#main-content :is(.tb-location,.tb-contact,.in-site,.in-library,.in-article,.tx-mast) a[href="https://booking.naver.com/booking/13/bizes/1171309"]:not(footer a){background:var(--tx-brand);color:#fff;border-color:transparent;border-radius:6px;font-weight:700;text-decoration:none;box-shadow:none}
+#main-content :is(.tb-location,.tb-contact,.in-site .in-contact .in-actions,.in-site .in-section.in-cta,.in-questions,.tx-mast) a[href="https://booking.naver.com/booking/13/bizes/1171309"]:not(footer a){background:var(--tx-brand);color:#fff;border-color:transparent;border-radius:6px;font-weight:700;text-decoration:none;box-shadow:none}
 #main-content :is(.tb-contact,.in-site) a[href="https://booking.naver.com/booking/13/bizes/1171309"]:not(footer a){padding-inline:18px;justify-content:center}
+#main-content :is(footer,article) a:is([href="https://m.booking.naver.com/booking/13/bizes/1171309"],[href="https://booking.naver.com/booking/13/bizes/1171309"]){color:var(--tx-brand);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
 #main-content .tb-location .bg-primary:not([href*="booking.naver.com"]){background:#fff;border:1px solid #b6c6cd;color:#17384d}
 #main-content .id28-reserve span{display:none}
 #main-content .id28-doors{background:#fff8f2;border-color:#f0ded2}
@@ -85,6 +86,6 @@ body .tbr-mobile{display:none!important}
 @media(min-width:385px) and (max-width:620px){#main-content .tx-book span{display:inline}#main-content>.tx-mast .tx-book.tbr-booking{padding-inline:9px}}
 @media(max-width:355px){#main-content .tx-map-open{font-size:12px;gap:4px;padding:7px}#main-content .tx-map-detail a{font-size:12px}.tx-pin b{font-size:13px}.tx-map-detail>div{column-gap:8px}}
 @media(hover:hover) and (pointer:fine){#main-content .tx-mast :is(.tx-treatments,.tx-rail) a:not([aria-current]):hover{background:#ffdbc4;color:#792600}
-#main-content .tx-mast>.tx-head .tx-book.tbr-booking:hover,#main-content .tb-front .id28-cta a.id28-reserve:hover,#main-content :is(.tb-location,.tb-contact,.in-site,.in-library,.in-article) a[href="https://booking.naver.com/booking/13/bizes/1171309"]:not(footer a):hover{background:var(--tx-deep);color:white}
+#main-content .tx-mast>.tx-head .tx-book.tbr-booking:hover,#main-content .tb-front .id28-cta a.id28-reserve:hover,#main-content :is(.tb-location,.tb-contact,.in-site .in-contact .in-actions,.in-site .in-section.in-cta,.in-questions) a[href="https://booking.naver.com/booking/13/bizes/1171309"]:not(footer a):hover{background:var(--tx-deep);color:white}
 #main-content .tx-map-link:hover .tx-map-open{background:#17384d;color:white}#main-content .tx-map-detail a:hover{color:#722300;text-decoration-color:currentColor}}
 @media(forced-colors:active){.tx-pin{outline:3px solid CanvasText}.tx-map-link{border:1px solid CanvasText}}
