@@ -1,3 +1,6 @@
+import extra from '@/components/motion/extra.json';
+import MotionLayer from '@/components/motion/MotionLayer';
+import '@/components/inside/inside.css';
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCmsPage } from "@/lib/cms/pages";
@@ -102,6 +105,7 @@ const faqSections = [
         q: "추나요법은 어떤 방식으로 진행하나요?",
         a: "본원에서는 골반교정과 척추도인안교요법 기반의 교정 도구 접근을 활용한 추나 치료를 진행합니다. 체형과 움직임을 확인한 뒤 필요한 부위에 맞춰 시행하며, 상태에 따라 침·약침·체외충격파를 함께 고려합니다.",
       },
+      ...extra.pain,
       {
         q: "집중형·방사형 체외충격파는 어떻게 다르게 쓰이나요?",
         a: "집중형은 더 깊거나 특정 지점에 집중할 때, 방사형은 넓은 근육·근막 부위에 적용할 때 고려할 수 있습니다. 실제 적용은 통증 부위, 조직 깊이, 압통 양상에 따라 달라집니다.",
@@ -128,6 +132,7 @@ const faqSections = [
         q: "교통사고 후 한의원 진료를 받으려면 무엇을 준비해야 하나요?",
         a: "자동차보험 진료가 필요한 경우 사고접수번호를 알려주시면 접수 절차를 안내드릴 수 있습니다. 보험사 접수 여부와 사고접수번호를 미리 확인해오시면 내원 과정이 더 수월합니다.",
       },
+      ...extra.car,
       {
         q: "사고 직후에는 괜찮았는데 며칠 뒤 아플 수 있나요?",
         a: "교통사고 후 목 통증과 두통, 어깨·등 통증, 피로감, 어지럼 같은 증상은 사고 직후보다 며칠 뒤 나타나는 경우가 있습니다. 초기 상태를 확인하고 경과를 살피는 것이 도움이 됩니다.",
@@ -194,7 +199,10 @@ function FaqFallback() {
   return (
     <>
       <FAQSchema items={allFaqItems} />
+      <a className="in-skip" href="#faq-index">질문 분야 바로가기</a>
       <Navbar activePage="/faq" />
+      <div className="in-site in-questions">
+      <MotionLayer />
 
       {/* Hero */}
       <header className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-primary-surface to-white overflow-hidden">
@@ -208,17 +216,17 @@ function FaqFallback() {
             톡바른경희한의원 본점의 한약, 추나·통증, 교통사고, 피부미용,
             예약과 주차 안내를 한곳에 정리했습니다.
           </p>
-          <div className="flex flex-wrap gap-2">
+          <nav className="in-faq-index" id="faq-index" aria-label="질문 분야" tabIndex={-1}>
             {faqSections.map((section) => (
               <a
                 key={section.id}
                 href={`#${section.id}`}
                 className="px-4 py-2 bg-white border border-primary/30 text-primary text-sm font-bold rounded-full hover:bg-primary hover:text-white transition-colors"
               >
-                {section.title.replace(" FAQ", "")} ↓
+                {section.title.replace(" FAQ", "")} ↓ <span>{section.items.length}개</span>
               </a>
             ))}
-          </div>
+          </nav>
         </div>
       </header>
 
@@ -273,6 +281,7 @@ function FaqFallback() {
         </div>
       </section>
 
+      </div>
       <SiteFooter />
     </>
   );

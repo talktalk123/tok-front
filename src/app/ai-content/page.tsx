@@ -1,3 +1,6 @@
+import MotionLayer from '@/components/motion/MotionLayer';
+import '@/components/inside/inside.css';
+import Navbar from '@/components/Navbar';
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/ai-posts";
@@ -44,7 +47,11 @@ export default async function AiContentIndex() {
   };
 
   return (
-    <div className="bg-white text-neutral-900 min-h-screen">
+    <>
+      <a className="in-skip" href="#reading">본문으로 바로가기</a>
+      <Navbar activePage="/ai-content" />
+      <div id="reading" className="in-site in-library">
+      <MotionLayer />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionLd) }}
@@ -113,6 +120,7 @@ export default async function AiContentIndex() {
           </p>
         </footer>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCmsPage } from "@/lib/cms/pages";
 import { buildPageMetadata } from "@/lib/seo";
-import CmsPageShell from "@/components/cms/CmsPage";
+import ClinicFront from "@/components/home/ClinicFront";
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/SiteFooter";
 import FAQSchema, { type FAQItem } from "@/components/FAQSchema";
@@ -40,7 +40,7 @@ export default async function HomePage() {
   // CMS에 보이는 블록이 있으면 CMS로 렌더, 없으면 기존 콘텐츠 폴백
   const page = await getCmsPage("home");
   if (page && page.blocks.length > 0) {
-    return <CmsPageShell page={page} activePage="/" />;
+    return <ClinicFront page={page} />;
   }
   return <HomeFallback />;
 }
@@ -332,20 +332,20 @@ function HomeFallback() {
                 <p className="text-sm text-neutral-500 mb-6">(광주시보건소 앞 / 탄벌동)</p>
                 <div className="flex flex-wrap gap-2 justify-center">
                   <a
-                    href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%ED%8C%8C%EB%B0%9C%EB%A1%9C%20187"
+                    href="https://m.place.naver.com/hospital/329636626/home"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-white border border-primary/30 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all"
                   >
-                    네이버 지도
+                    본점 네이버 플레이스
                   </a>
                   <a
-                    href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%ED%8C%8C%EB%B0%9C%EB%A1%9C%20187"
+                    href="https://blog.naver.com/talktalkhani/224325474702"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-white border border-primary/30 text-primary rounded-lg font-bold text-sm hover:bg-primary hover:text-white transition-all"
                   >
-                    카카오맵
+                    본점 블로그에서 공간 보기
                   </a>
                 </div>
               </div>
