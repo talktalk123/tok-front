@@ -1,4 +1,5 @@
 import ClinicPhoto from '@/components/ClinicPhoto';
+import extra from './extra.json';
 // Reviewed editorial sections only. Site data, metadata, navigation and remaining blocks are rendered by the application.
 
 export function Opening() {
@@ -99,6 +100,7 @@ export function Accident() {
 }
 
 export function Manual() {
+  const chunaCost = extra.pain.find(item => item.id === 'chuna-cost');
   return (
     <section className={"tx-feature tx-hammer"} id={"hammer"} tabIndex={-1} aria-labelledby={"hammer-title"}>
     <div className={"in-width tx-split"}>
@@ -116,8 +118,10 @@ export function Manual() {
     <div className={"tx-copy c31-pain"}>
     <p className={"tx-kicker"}>목·허리 통증과 추나</p>
     <h2 id={"hammer-title"}>추나를 받으면 뭐가 좋아지나요?</h2><p>목이나 허리의 <strong>통증을 줄이고 뻣뻣한 관절을 좀 더 편하게 움직이는 데</strong> 도움이 될 수 있습니다.</p><h3>어디가 아플 때 추나를 받나요?</h3><p>옆 차선을 보려고 고개를 돌릴 때 목과 어깨가 당기거나, 오래 앉았다 일어날 때 허리와 골반이 아픈 경우입니다. 관절의 움직임과 근육의 긴장을 살펴 추나가 맞는지 판단합니다. 추나를 받은 뒤에는 필요에 따라 <strong>자기장치료</strong>를 병행합니다.</p>
-    <h3 id={"chuna-cost"} tabIndex={-1}>추나 한 번 받으면 얼마인가요?</h3><p>2026년 일반 건강보험을 적용한 <strong>추나 항목만의 계산 예시</strong>입니다.</p><dl className={"c31-fees"}><div><dt>단순추나 <span>50%</span></dt><dd>약 1만 3천 원</dd></div><div><dt>복잡추나 <span>50% / 80%</span></dt><dd>약 2만 2천 원 / 3만 6천 원</dd></div></dl>
-    <p className={"c31-note"}>진단에 따라 본인부담률이 달라집니다. <strong>진찰료와 침 치료비 등은 별도</strong>이며, 급여 대상 질환은 다른 의료기관에서 받은 횟수까지 합해 연 20회까지 건강보험이 적용됩니다.</p>
+    {chunaCost && <>
+      <h3 id={chunaCost.id} tabIndex={-1}>{chunaCost.q}</h3>
+      <p>{chunaCost.a}</p>
+    </>}
     <a className={"tx-read"} href={"tel:031-767-0075"}>추나 비용 문의 031-767-0075</a>
     <a className={"tx-read"} href={"#visit-section-5"}>추나·교정실 둘러보기 <span aria-hidden={"true"}>↓</span></a></div></div></section>);
 }
